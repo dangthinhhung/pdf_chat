@@ -1,0 +1,16 @@
+# Ignore compiled bytecode
+__pycache__/
+*.py[cod]
+
+# Ignore generated files
+*.pdf
+*.json
+*.faiss
+*.pkl
+
+# Logs
+knochat-api.log
+
+# Indexes / storage data
+storage/
+configs/
