@@ -57,7 +57,29 @@ knochat-pdf-api/
 -   **Search**: Rank-BM25
 -   **PDF Processing**: PyMuPDF, PDFMiner, Unstructured
 
-## 🔌 API Documentation
+## � Future Roadmap & Optimization
+
+### A) Model Optimization Strategies
+-   **Model Quantization**: int8, int4, gguf formats for reduced memory usage.
+-   **Pruning**: Removing redundant parameters to speed up inference.
+-   **Distillation**: Training smaller student models from larger teacher models.
+-   **Embedding Caching**: Storing embeddings to avoid re-computation.
+-   **Hybrid Search Optimization**: Fine-tuning BM25 + vector weights.
+-   **Latency Improvement**: Profiling and optimizing bottlenecks.
+-   **Cross-Encoder Integration**: Adding a reranker for better precision.
+-   **Prompt Engineering**: Optimizing system prompts for better LLM responses.
+-   **Batching & Async Pipelines**: Parallel processing for higher throughput.
+
+### B) Project Optimization & Expansion Ideas
+-   **Multi-PDF Ingestion**: Support for uploading and querying multiple documents.
+-   **Document-Level Metadata**: Enriching chunks with page numbers, titles, etc.
+-   **Multi-User Sessions**: Managing separate chat contexts for different users.
+-   **Conversational Memory**: Enabling multi-turn dialogue with history.
+-   **Evaluation Pipeline**: Automated testing with datasets like RAGAS or BEIR.
+-   **Agentic Extensions**: Giving the LLM tools (web search, calculator).
+-   **Deployment**: Dockerizing the app and cloud deployment guides.
+
+## �🔌 API Documentation
 
 The API runs on port `4444` by default.
 
@@ -112,7 +134,7 @@ The API runs on port `4444` by default.
 
 ### 1. Clone the Repository
 ```bash
-git clone <repo-url>
+git clone https://github.com/dangthinhhung/pdf_chathttps://github.com/dangthinhhung/pdf_chat
 cd knochat-pdf-api
 ```
 
