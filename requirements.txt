@@ -18,3 +18,9 @@ langchain-community
 langchain-core
 streamlit
 rank_bm25
+pytest
+onnxruntime
+transformers
+llama-cpp-python
+rank_bm25
+sentence-transformers
