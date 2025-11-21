@@ -1,86 +1,118 @@
-# 📄 KnoChat PDF API
+# KnoChat PDF API 📄🤖
 
-**KnoChat PDF API** is a production-ready, local Retrieval-Augmented Generation (RAG) system designed for chatting with PDF documents. It leverages advanced RAG techniques including sliding window chunking, hybrid search (BM25 + Vector), and cross-encoder reranking to deliver high-precision answers with strict hallucination guardrails.
+KnoChat PDF is a production-ready, RAG-based (Retrieval-Augmented Generation) application designed to enable intelligent conversations with PDF documents. It leverages a local lightweight LLM, hybrid retrieval strategies, and efficient vector indexing to provide accurate and context-aware answers.
 
-Built with **Flask**, **LangChain**, **FAISS**, and **Llama.cpp**, it runs entirely locally using lightweight models optimized for both English and Vietnamese.
+## 🚀 Motivation & Use Cases
 
----
+In an era of information overload, extracting specific insights from large PDF documents can be time-consuming. KnoChat PDF solves this by allowing users to:
+-   **Instantly query** technical manuals, research papers, or legal contracts.
+-   **Verify answers** with precise citations and source references.
+-   **Run locally** ensuring data privacy and low latency without relying on external cloud APIs.
 
-## 🚀 Features
+## ✨ Key Features
 
-- **Advanced RAG Pipeline**:
-  - **Sliding Window Chunking**: Preserves context across segment boundaries (512 char size, 50 char overlap).
-  - **Hybrid Search**: Combines **BM25** (keyword) and **FAISS** (vector) retrieval for optimal recall.
-  - **Cross-Encoder Reranking**: Re-scores retrieved candidates using `ms-marco-MiniLM-L-6-v2` to maximize precision.
-  - **Score Normalization**: Calibrated cosine similarity thresholds (0.15) to filter irrelevant context.
+-   **📄 PDF Ingestion & Indexing**: robust PDF text extraction, sliding window chunking, and vector embedding.
+-   **🔍 Advanced RAG Pipeline**:
+    -   **Hybrid Retrieval**: Combines **BM25** (keyword matching) and **Vector Search** (semantic similarity via FAISS).
+    -   **Halong Embedding**: Uses `hiieu/halong_embedding` optimized for Vietnamese/English semantic understanding.
+    -   **Reranking (Optional)**: Cross-encoder reranking for high-precision context selection.
+-   **🧠 Local Lightweight LLM**: Optimized for running local models (default: `Arcee-VyLinh`) using `llama-cpp-python`.
+-   **📊 Metrics & Logging**: Real-time tracking of retrieval time, generation time, and total latency.
+-   **🖥️ Streamlit UI**: A user-friendly chat interface with side-by-side reference viewing.
+-   **🧪 Test Suite**: Comprehensive tests using `pytest`.
 
-- **Local LLM & Embeddings**:
-  - **LLM**: `Arcee-VyLinh-GGUF` (<3B params) running via `llama-cpp-python` for fast CPU inference.
-  - **Embeddings**: `Halong Embedding` (state-of-the-art for Vietnamese/English).
+## 🏗️ Architecture & Folder Structure
 
-- **Production-Ready API**:
-  - RESTful endpoints for upload, chat, and file management.
-  - Background processing for PDF ingestion.
-  - Comprehensive logging and error handling.
-
-- **Interactive UI**:
-  - Streamlit-based chat interface.
-  - Real-time latency metrics (Total, Retrieval, Generation).
-  - Detailed reference display with relevance scores.
-
----
-
-## 📂 Project Structure
+The project follows a modular architecture separating the API, core logic, and configuration.
 
 ```
 knochat-pdf-api/
-├── app.py                 # Streamlit Chat UI
-├── server.py              # Flask API Entry Point
-├── configs/               # Configuration
-│   ├── settings.py        # Centralized settings (paths, models, params)
-│   └── log.yml            # Logging config
-├── knochat/               # Core Package
-│   ├── api/               # API Routes
-│   ├── core/              # RAG Logic
-│   │   ├── chunking.py    # Sliding window splitter
-│   │   ├── embedding.py   # Halong embedding wrapper
-│   │   ├── ingestion.py   # PDF processing pipeline
-│   │   ├── registry.py    # File metadata management
-│   │   └── retrieval.py   # Hybrid retriever & reranker
+├── app.py                 # Streamlit Frontend Application
+├── server.py              # Flask API Server Entry Point
+├── knochat/               # Main Package
+│   ├── api/               # API Routes & Controllers
+│   │   └── routes.py      # Endpoints: /upload, /chat, etc.
+│   ├── core/              # RAG Core Logic
+│   │   ├── chunking.py    # Text splitting strategies
+│   │   ├── embedding.py   # Halong Embedding wrapper
+│   │   ├── retrieval.py   # Hybrid Retriever (FAISS + BM25)
+│   │   └── ingestion.py   # PDF processing pipeline
 │   ├── llm/               # LLM Integration
-│   │   ├── client.py      # LlamaCpp client
-│   │   └── prompts.py     # Strict RAG prompts
-│   └── utils/             # Utilities (logging)
-├── storage/               # Data Persistence
-│   ├── index/             # FAISS Vector Store
-│   └── files.json         # File Registry
-├── tests/                 # Test Suite
-│   ├── unit/              # Unit tests
-│   ├── integration/       # API integration tests
-│   ├── e2e_test.py        # End-to-end verification
-│   └── evaluate_rag.py    # RAG performance evaluation
-└── requirements.txt       # Dependencies
+│   └── utils/             # Utilities (Logging, etc.)
+├── configs/               # Configuration & Settings
+│   ├── settings.py        # Centralized settings (Env vars)
+│   └── log.yml            # Logging config
+├── storage/               # Local storage for indices & uploaded files
+├── tests/                 # Unit & Integration Tests
+└── logs/                  # Application Logs
 ```
-
----
 
 ## 🛠️ Tech Stack
 
-- **Language**: Python 3.10+
-- **API Framework**: Flask
-- **UI Framework**: Streamlit
-- **Vector Store**: FAISS (Facebook AI Similarity Search)
-- **LLM Inference**: llama-cpp-python (GGUF format)
-- **Orchestration**: LangChain Core
-- **NLP**: Sentence-Transformers, Rank-BM25
+-   **Language**: Python 3.10+
+-   **API Framework**: Flask, Waitress
+-   **Frontend**: Streamlit
+-   **RAG & LLM**: LangChain, Llama-cpp-python, Transformers, Sentence-Transformers
+-   **Vector Store**: FAISS (CPU)
+-   **Search**: Rank-BM25
+-   **PDF Processing**: PyMuPDF, PDFMiner, Unstructured
 
----
+## 🔌 API Documentation
 
-## ⚡ Setup & Installation
+The API runs on port `4444` by default.
+
+### 1. Health Check
+**GET** `/v1/health`
+```json
+{
+  "status": "ok",
+  "version": "1.0.0"
+}
+```
+
+### 2. Upload PDF
+**POST** `/v1/upload`
+-   **Body**: `multipart/form-data` with `file` field.
+-   **Response**:
+```json
+{
+  "message": "Indexed 45 chunks.",
+  "file_id": "a1b2c3d4...",
+  "chunks": 45,
+  "processing_time_sec": 1.23
+}
+```
+
+### 3. Chat
+**POST** `/v1/chat`
+-   **Body**:
+```json
+{
+  "question": "What is the main conclusion?",
+  "file_id": "optional_file_id_filter"
+}
+```
+-   **Response**:
+```json
+{
+  "answer": "The main conclusion is...",
+  "references": [
+    {
+      "filename": "doc.pdf",
+      "page": 10,
+      "score": 0.85,
+      "content": "..."
+    }
+  ],
+  "generation_time_sec": 2.5
+}
+```
+
+## ⚙️ Setup & Installation
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/knochat-pdf-api.git
+git clone <repo-url>
 cd knochat-pdf-api
 ```
 
@@ -95,99 +127,30 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Download Models
-The system automatically downloads models on first run, but you can pre-download:
-- **Embedding**: `hiieu/halong_embedding`
-- **Reranker**: `cross-encoder/ms-marco-MiniLM-L-6-v2`
-- **LLM**: Ensure `models/Arcee-VyLinh.Q4_K_M.gguf` exists or update `LLM_MODEL_PATH` in `configs/settings.py`.
+### 4. Environment Configuration
+The application uses `configs/settings.py` for configuration. You can override defaults using environment variables:
+-   `HOST`: Server host (default: 0.0.0.0)
+-   `PORT`: Server port (default: 4444)
+-   `LLM_MODEL_PATH`: Path to local GGUF model.
 
----
-
-## 🏃‍♂️ Running the System
+## 🚀 How to Run
 
 ### Start the API Server
 ```bash
 python server.py
 ```
-*Server runs on `http://0.0.0.0:4444`*
+*Server will start at http://0.0.0.0:4444*
 
-### Start the Chat UI
+### Start the Streamlit App
+In a separate terminal:
 ```bash
 streamlit run app.py
 ```
-*UI accessible at `http://localhost:8501`*
+*Access the UI at http://localhost:8501*
 
----
+## 🧪 Running Tests
 
-## 🔌 API Documentation
-
-### 1. Health Check
-**GET** `/v1/health`
-```json
-{
-  "status": "ok",
-  "version": "1.0.0"
-}
-```
-
-### 2. Upload PDF
-**POST** `/v1/upload`
-- **Body**: `form-data` with `file` (PDF)
+Run the test suite using pytest:
 ```bash
-curl -X POST -F "file=@doc.pdf" http://localhost:4444/v1/upload
-```
-
-### 3. Chat
-**POST** `/v1/chat`
-- **Body**: JSON
-```json
-{
-  "question": "What is the main conclusion?",
-  "file_id": "optional_file_id_to_filter"
-}
-```
-- **Response**:
-```json
-{
-  "answer": "The conclusion is...",
-  "references": [
-    {
-      "filename": "doc.pdf",
-      "page": 10,
-      "chunk_index": 2,
-      "score": 0.85,
-      "content": "..."
-    }
-  ],
-  "generation_time_sec": 3.2
-}
-```
-
----
-
-## 🧪 Testing
-
-Run the comprehensive test suite:
-
-```bash
-# Run Unit & Integration Tests
 pytest tests/
-
-# Run End-to-End Test
-python tests/e2e_test.py
-
-# Run RAG Evaluation (Latency & Accuracy)
-python tests/evaluate_rag.py
 ```
-
----
-
-## 🗺️ Roadmap
-
-- [x] Sliding Window Chunking
-- [x] Hybrid Search (BM25 + Vector)
-- [x] Cross-Encoder Reranking
-- [x] Latency Metrics UI
-- [ ] Multi-document summarization
-- [ ] Chat history memory (Conversational RAG)
-- [ ] Docker containerization
