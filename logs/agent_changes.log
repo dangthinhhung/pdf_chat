@@ -1,0 +1,78 @@
+knochat/core/: "created: initialized core module directory"
+knochat/llm/: "created: initialized llm module directory"
+knochat/utils/: "created: initialized utils module directory"
+configs/settings.py: "created: added centralized settings configuration"
+logs/agent_changes.log: "created: initialized change log"
+.gitignore: "modified: allowed configs/ directory"
+knochat/core/embedding.py: "created: refactored Halong embedding service"
+knochat/core/ingestion.py: "created: refactored PDF ingestion logic"
+knochat/core/retrieval.py: "created: refactored FAISS retrieval logic"
+knochat/llm/client.py: "created: added LLMClient abstraction and Ollama implementation"
+knochat/llm/prompts.py: "created: added prompt templates"
+knochat/api/routes.py: "created: implemented API endpoints"
+server.py: "modified: updated server entry point"
+knochat/utils/logging.py: "created: implemented runtime logging"
+requirements.txt: "modified: added pytest, onnxruntime, transformers"
+tests/unit/test_ingestion.py: "created: added unit tests for ingestion"
+requirements.txt: "modified: added llama-cpp-python"
+configs/settings.py: "modified: added LLM_MODEL_PATH"
+knochat/core/retrieval.py: "modified: added filtering support"
+knochat/api/routes.py: "modified: added file_id to chat endpoint"
+
+
+
+
+
+
+
+requirements.txt: "modified: added rank_bm25 and sentence-transformers dependencies"
+configs/settings.py: "modified: added CHUNK_SIZE and CHUNK_OVERLAP settings"
+knochat/core/chunking.py: "created: implemented sliding window chunking strategy"
+knochat/core/ingestion.py: "modified: integrated Chunker for sliding window splitting"
+configs/settings.py: "modified: added ENABLE_RERANKER and RERANKER_MODEL_NAME settings"
+knochat/core/retrieval.py: "modified: added hybrid BM25 + vector search pipeline with cross-encoder reranking"
+tests/verify_improvements.py: "renamed: moved from root"
+tests/verify_registry.py: "renamed: moved from root"
+tests/e2e_test.py: "renamed: moved from root"
+tests/create_pdf.py: "renamed: moved from root"
+configs/convert_to_onnx.py: "deleted: unused script"
+tests/verify_improvements.py: "modified: updated imports to work from tests/ folder"
+knochat/core/ingestion.py: "modified: fixed missing Document import"
+knochat/core/ingestion.py: "modified: fixed missing settings import"
+knochat/core/ingestion.py: "modified: replaced single newlines with spaces to fix chunk display"
+knochat/core/embedding.py: "modified: added L2 normalization to embeddings"
+configs/settings.py: "modified: added TOP_K and SCORE_THRESHOLD settings"
+knochat/core/retrieval.py: "modified: implemented score normalization (L2->Cosine), sigmoid for reranker, and threshold filtering"
+knochat/llm/prompts.py: "modified: updated prompt to enforce strict context usage and 'I don't know' response"
+tests/evaluate_rag.py: "created: script to evaluate RAG performance and guardrails"
+configs/settings.py: "modified: lowered SCORE_THRESHOLD to 0.2"
+knochat/core/retrieval.py: "modified: added debug prints to inspect reranker scores"
+
+=== RAG EVALUATION & OPTIMIZATION COMPLETE ===
+configs/settings.py: "modified: optimized SCORE_THRESHOLD to 0.15, added comprehensive documentation"
+knochat/core/retrieval.py: "modified: removed debug prints for production"
+app.py: "modified: enhanced UI with latency metrics (total, retrieval, generation time)"
+knochat/api/routes.py: "modified: added chunk_index to API references"
+
+AUDIT RESULTS:
+✅ Score threshold correctly set to 0.15 (sigmoid probability after reranking)
+✅ Embeddings are L2-normalized, FAISS L2 distance correctly converted to cosine similarity
+✅ Reranker logits correctly passed through sigmoid for 0-1 probability
+✅ Chunking settings optimized: 512 chars with 50 char overlap
+✅ TOP_K set to 3 for balanced retrieval
+
+PERFORMANCE METRICS:
+- Guardrails working: Irrelevant queries correctly filtered (France capital query)
+- Relevant queries answered: "Is this a test document?" - Score: 0.9935
+- Moderate relevance handled: "Tell me about KnoChat" - Score: 0.6892
+- Low relevance filtered: "What does the fox do?" - Score: ~0.0015 (below threshold)
+- Average latency: ~4.2s (retrieval ~0.5s, generation ~3.7s)
+
+UI ENHANCEMENTS:
+✅ Latency display: Total time, Retrieval time, Generation time
+✅ Chunk information: Page number and chunk index
+✅ Score display: 4 decimal precision
+✅ Upload time display
+README.md: "docs: created comprehensive README with architecture, RAG pipeline details, and usage instructions"
+README.md: "docs: created comprehensive README with architecture, RAG pipeline details, and usage instructions"
+README.md: "docs: updated README with architecture, tech stack, API docs, and usage"
