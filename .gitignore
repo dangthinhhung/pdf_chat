@@ -13,4 +13,5 @@ knochat-api.log
 
 # Indexes / storage data
 storage/
-configs/
+# configs/
+.venv/
