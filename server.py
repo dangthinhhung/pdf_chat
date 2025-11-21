@@ -1,23 +1,21 @@
-from knochat.app import create_app
-import argparse
+from flask import Flask
+from knochat.api.routes import api_bp
+from knochat.utils.logging import setup_logging
+from configs.settings import settings
 from waitress import serve
-from configs import log
 
-app = create_app()
+setup_logging()
 
-parser = argparse.ArgumentParser(description='KnoChat API.')
+def create_app():
+    app = Flask(__name__)
+    app.register_blueprint(api_bp)
+    return app
 
-# Required positional argument
-parser.add_argument('-p', '--port', type=int, default=4444, help='Listening port')
-parser.add_argument('-hh', '--host', type=str, default='0.0.0.0', help='Listening IP')
-parser.add_argument('-d', '--debug', type=int, default=1, help='Debug mode')
-
-args = parser.parse_args()
-
-log.debug(f'Arguments port={args.port}, host={args.host}, debug={args.debug}')
-if args.debug:
-    log.info('Start server api with debug model.')
-    app.run(host=args.host, port=args.port, debug=False)
-else:
-    log.debug('Start server api with production model.')
-    serve(app, host=args.host, port=args.port)
+if __name__ == '__main__':
+    app = create_app()
+    print(f"Starting server on {settings.HOST}:{settings.PORT} (Debug={settings.DEBUG})")
+    
+    if settings.DEBUG:
+        app.run(host=settings.HOST, port=settings.PORT, debug=True)
+    else:
+        serve(app, host=settings.HOST, port=settings.PORT)
